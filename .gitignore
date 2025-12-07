@@ -1,0 +1,266 @@
+# RAG Project .gitignore
+# FastAPI Backend + Next.js Frontend
+
+# ============================================
+# Python / FastAPI Backend
+# ============================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ============================================
+# Next.js Frontend
+# ============================================
+
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Next.js build outputs
+/.next/
+/out/
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env
+.env*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vercel
+.vercel
+
+# Turbopack
+.turbo
+
+# ============================================
+# RAG-Specific Files
+# ============================================
+
+# Vector databases
+*.faiss
+*.index
+chroma_db/
+vectorstore/
+chromadb/
+pinecone_cache/
+weaviate_data/
+
+# Embedded documents and data
+data/
+documents/
+raw_data/
+processed_data/
+embeddings/
+*.pkl
+*.pickle
+
+# Large model files
+models/
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+
+# LLM cache
+.cache/
+llm_cache/
+
+# ============================================
+# API Keys & Secrets
+# ============================================
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+*.env
+
+# Secret files
+secrets.json
+credentials.json
+*.key
+*.pem
+*.cert
+
+# ============================================
+# Logs & Databases
+# ============================================
+
+# Log files
+*.log
+logs/
+log/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# Operating System Files
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ============================================
+# IDE & Editor Files
+# ============================================
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# Temporary & Backup Files
+# ============================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.backup/
+backup/
+
+# ============================================
+# Docker
+# ============================================
+
+# Docker volumes
+docker-compose.override.yml
+.dockerignore
+
+# ============================================
+# Misc
+# ============================================
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+
+# Large files (optional - uncomment if needed)
+# *.pdf
+# *.docx
+# *.csv
+# *.json (if large datasets)
