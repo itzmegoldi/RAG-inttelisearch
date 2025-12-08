@@ -1,0 +1,131 @@
+{
+    "nodes": [
+      {
+        "parameters": {
+          "pollTimes": {
+            "item": [
+              {
+                "mode": "everyMinute"
+              }
+            ]
+          },
+          "triggerOn": "specificFolder",
+          "folderToWatch": {
+            "__rl": true,
+            "value": "1V-8pldRMjwOOGazhTEdoCRw2eF3YCvFI",
+            "mode": "list",
+            "cachedResultName": "Wiki",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1V-8pldRMjwOOGazhTEdoCRw2eF3YCvFI"
+          },
+          "event": "fileCreated",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleDriveTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "54d90292-6231-42fc-8ddf-eedab7d641bd",
+        "name": "Google Drive Trigger",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "Au1OLVe2TyqfQSq8",
+            "name": "Google Drive account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://backend:8000/api/v1/ingestion/google-drive/download",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "file_id",
+                "value": "={{ $json.id }}"
+              },
+              {
+                "name": "file_name",
+                "value": "={{ $json.name }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3,
+        "position": [
+          224,
+          96
+        ],
+        "id": "1941616e-de22-403c-84b6-05f097be6eea",
+        "name": "HTTP Request"
+      },
+      {
+        "parameters": {
+          "pollTimes": {
+            "item": [
+              {
+                "mode": "everyMinute"
+              }
+            ]
+          },
+          "triggerOn": "specificFolder",
+          "folderToWatch": {
+            "__rl": true,
+            "value": "1V-8pldRMjwOOGazhTEdoCRw2eF3YCvFI",
+            "mode": "list",
+            "cachedResultName": "Wiki",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1V-8pldRMjwOOGazhTEdoCRw2eF3YCvFI"
+          },
+          "event": "fileUpdated",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleDriveTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          192
+        ],
+        "id": "e2368270-9da2-4566-b5fc-09a7dcf01dc9",
+        "name": "Google Drive Trigger1",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "Au1OLVe2TyqfQSq8",
+            "name": "Google Drive account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Google Drive Trigger": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Drive Trigger1": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "pinData": {},
+    "meta": {
+      "templateCredsSetupCompleted": true,
+      "instanceId": "fa55e66975e589c527fe796c52a2cda3260bcd9bb125c130aefb489ec8e13059"
+    }
+  }

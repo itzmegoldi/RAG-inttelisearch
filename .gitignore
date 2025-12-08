@@ -150,7 +150,7 @@ embeddings/
 *.pickle
 
 # Large model files
-models/
+# models/
 *.bin
 *.safetensors
 *.gguf
@@ -264,3 +264,6 @@ docker-compose.override.yml
 # *.docx
 # *.csv
 # *.json (if large datasets)
+
+# Google Drive service account credentials
+backend/credentials/google-drive-service-account.json

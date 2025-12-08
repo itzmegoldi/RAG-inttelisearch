@@ -1,0 +1,2 @@
+"""IntelliSearch RAG Backend Application."""
+

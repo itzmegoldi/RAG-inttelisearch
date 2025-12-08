@@ -52,7 +52,7 @@ services:
       # - OPENAI_API_KEY=${OPENAI_API_KEY}
     volumes:
       - ./backend:/app
-      - uploads:/app/uploads
+      - ./backend/uploads:/app/uploads
     depends_on:
       - postgres
       - qdrant
@@ -63,7 +63,6 @@ volumes:
   n8n_data:
   postgres_data:
   qdrant_data:
-  uploads:
 
 networks:
   rag_network:
